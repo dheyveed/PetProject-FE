@@ -145,6 +145,14 @@ body {
     transform: translateY(1px);
 }
 
+#login-message {
+    min-height: 20px;
+    margin: 10px 0 0;
+    color: #b00020;
+    font-size: 14px;
+    text-align: center;
+}
+
 .submit-button:focus-visible,
 .signup-button:focus-visible,
 .password-toggle:focus-visible {

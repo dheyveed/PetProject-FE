@@ -29,3 +29,57 @@ if (password && confirmPassword) {
     password.addEventListener("input", validateConfirmation);
     confirmPassword.addEventListener("input", validateConfirmation);
 }
+
+const loginForm = document.getElementById("login-form");
+const username = document.getElementById("username");
+const loginMessage = document.getElementById("login-message");
+
+if (loginForm && username && password && loginMessage) {
+    const validateLoginField = (input, emptyMessage, shortMessage, minimumLength) => {
+        const value = input.value.trim();
+
+        if (!value) {
+            input.setCustomValidity(emptyMessage);
+        } else if (value.length < minimumLength) {
+            input.setCustomValidity(shortMessage);
+        } else {
+            input.setCustomValidity("");
+        }
+    };
+
+    const validateLogin = () => {
+        validateLoginField(
+            username,
+            "Please enter your username or email",
+            "Username or email must be at least 3 characters",
+            3
+        );
+        validateLoginField(
+            password,
+            "Please enter your password",
+            "Password must be at least 8 characters",
+            8
+        );
+    };
+
+    username.addEventListener("input", () => {
+        username.setCustomValidity("");
+        loginMessage.textContent = "";
+    });
+    password.addEventListener("input", () => {
+        password.setCustomValidity("");
+        loginMessage.textContent = "";
+    });
+
+    loginForm.addEventListener("submit", (event) => {
+        validateLogin();
+
+        if (!loginForm.checkValidity()) {
+            event.preventDefault();
+            loginForm.reportValidity();
+            return;
+        }
+
+        loginMessage.textContent = "";
+    });
+}
