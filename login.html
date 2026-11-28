@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sign in to your account">
+    <title>Login Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="login-container">
+        <h1>Welcome Back</h1>
+        <p>Please login to your account</p>
+        <form method="post">
+            <!-- Username or email -->
+            <div class="input-group">
+                <label for="username">Username or Email</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Enter your username or email"
+                    autocomplete="username"
+                    required
+                >
+            </div>
+
+            <!-- Password -->
+            <div class="input-group">
+                <label for="password">Password</label>
+                <div class="password-container">
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+                    <button
+                        class="password-toggle"
+                        type="button"
+                        aria-controls="password"
+                        aria-label="Show password"
+                    >Show</button>
+                </div>
+            </div>
+
+            <!-- Remember me and forgot password -->
+            <div class="form-options">
+                <label class="remember-me">
+                    <input type="checkbox" name="remember">
+                    Remember me
+                </label>
+                <a href="#forgot-password">Forgot Password?</a>
+            </div>
+
+            <!-- Submit Button -->
+            <button class="submit-button" type="submit">Login</button>
+        </form>
+        <a class="signup-button" href="signup.html">Create Account</a>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
