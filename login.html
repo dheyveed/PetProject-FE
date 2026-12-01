@@ -9,8 +9,11 @@
 </head>
 <body>
     <main class="login-container">
+        <!-- Login page introduction -->
         <h1>Welcome Back</h1>
         <p>Please login to your account</p>
+
+        <!-- Login form and client-side demo authentication feedback -->
         <form id="login-form" method="post">
             <!-- Username or email -->
             <div class="input-group">
@@ -59,10 +62,16 @@
 
             <!-- Submit Button -->
             <button class="submit-button" type="submit">Login</button>
+            <!-- Demo credentials are displayed for testing this front-end example. -->
+            <p class="demo-credentials">Demo login: demo / demo1234</p>
             <p id="login-message" role="alert" aria-live="polite"></p>
         </form>
+
+        <!-- Link to account creation -->
         <a class="signup-button" href="signup.html">Create Account</a>
     </main>
+
+    <!-- Shared page interactions and form validation -->
     <script src="script.js"></script>
 </body>
 </html>

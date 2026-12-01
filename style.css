@@ -1,4 +1,5 @@
 :root {
+    /* Shared colors used across page components */
     --primary: #007bff;
     --primary-hover: #0056b3;
     --text: #222;
@@ -75,6 +76,7 @@ body {
     box-shadow: 0 0 0 3px rgb(0 123 255 / 20%);
 }
 
+/* Remember-me checkbox and related form links */
 .form-options {
     margin-bottom: 25px;
     display: flex;
@@ -101,7 +103,7 @@ body {
     text-decoration: underline;
 }
 
-/* Login button */
+/* Primary form action and secondary account-creation link */
 .submit-button {
     width: 100%;
     min-height: 44px;
@@ -153,6 +155,14 @@ body {
     text-align: center;
 }
 
+/* Login demo details shown below the submit button */
+.demo-credentials {
+    margin: 12px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+}
+
 .submit-button:focus-visible,
 .signup-button:focus-visible,
 .password-toggle:focus-visible {
@@ -160,6 +170,7 @@ body {
     outline-offset: 3px;
 }
 
+/* Prompt linking signup users back to login */
 .signup-link {
     margin-top: 20px;
     text-align: center;
@@ -175,6 +186,7 @@ body {
     font-weight: bold;
 }
 
+/* Password input and visibility toggle layout */
 .password-container {
     position: relative;
     display: flex;
@@ -205,6 +217,7 @@ body {
     color: var(--primary-hover);
 }
 
+/* Compact layout for smaller screens */
 @media (max-width: 480px) {
     body {
         align-items: start;
@@ -221,6 +234,7 @@ body {
     }
 }
 
+/* Respect the user's reduced-motion preference */
 @media (prefers-reduced-motion: reduce) {
     * {
         transition: none !important;
