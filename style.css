@@ -139,12 +139,18 @@ body {
     color: #fff;
 }
 
-.submit-button:hover {
+.submit-button:hover:not(:disabled) {
     background: var(--primary-hover);
 }
 
-.submit-button:active {
+.submit-button:active:not(:disabled) {
     transform: translateY(1px);
+}
+
+/* Make disabled form actions look inactive and prevent a misleading hover state. */
+.submit-button:disabled {
+    background: #9aa3ad;
+    cursor: not-allowed;
 }
 
 #login-message {
@@ -194,15 +200,15 @@ body {
 }
 
 .password-container input {
-    padding-right: 60px;
+    padding-right: 52px;
 }
 
 .password-toggle {
     position: absolute;
-    right: 12px;
+    right: 6px;
     width: auto;
     min-height: auto;
-    padding: 4px;
+    padding: 8px;
     border: 0;
     background: transparent;
     color: var(--primary);
@@ -210,6 +216,26 @@ body {
     font-weight: bold;
     cursor: pointer;
     user-select: none;
+}
+
+.password-toggle svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+}
+
+.password-toggle .icon-hide,
+.password-toggle[aria-pressed="true"] .icon-show {
+    display: none;
+}
+
+.password-toggle[aria-pressed="true"] .icon-hide {
+    display: block;
 }
 
 .password-toggle:hover {

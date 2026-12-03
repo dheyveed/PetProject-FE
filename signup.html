@@ -14,7 +14,7 @@
         <p>Fill in your details to get started</p>
 
         <!-- New account details and required consent -->
-        <form method="post">
+        <form id="signup-form" method="post">
             <!-- Full Name -->
             <div class="input-group">
                 <label for="fullname">Full Name</label>
@@ -67,13 +67,25 @@
                         autocomplete="new-password"
                         required
                     >
-                    <!-- Toggle password visibility without submitting the form -->
                     <button
                         class="password-toggle"
                         type="button"
                         aria-controls="password"
                         aria-label="Show password"
-                    >Show</button>
+                        aria-pressed="false"
+                    >
+                        <!-- CSS swaps these icons according to aria-pressed. -->
+                        <svg class="icon-show" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                        <svg class="icon-hide" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="m3 3 18 18"></path>
+                            <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"></path>
+                            <path d="M9.9 5.2A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a15.7 15.7 0 0 1-3.1 3.8"></path>
+                            <path d="M6.2 6.2C3.5 8.1 2 12 2 12s3.6 7 10 7a10.7 10.7 0 0 0 4-.8"></path>
+                        </svg>
+                    </button>
                 </div>
             </div>
             
@@ -90,13 +102,25 @@
                         autocomplete="new-password"
                         required
                     >
-                    <!-- Toggle password visibility without submitting the form -->
                     <button
                         class="password-toggle"
                         type="button"
                         aria-controls="confirm-password"
                         aria-label="Show confirm password"
-                    >Show</button>
+                        aria-pressed="false"
+                    >
+                        <!-- CSS swaps these icons according to aria-pressed. -->
+                        <svg class="icon-show" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                        <svg class="icon-hide" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="m3 3 18 18"></path>
+                            <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"></path>
+                            <path d="M9.9 5.2A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a15.7 15.7 0 0 1-3.1 3.8"></path>
+                            <path d="M6.2 6.2C3.5 8.1 2 12 2 12s3.6 7 10 7a10.7 10.7 0 0 0 4-.8"></path>
+                        </svg>
+                    </button>
                 </div>
             </div>
 
@@ -109,7 +133,8 @@
             </div>
 
             <!-- Submit Button -->
-            <button class="submit-button" type="submit">Create Account</button>
+            <!-- JavaScript enables account creation only after the form passes validation. -->
+            <button class="submit-button" type="submit" disabled>Create Account</button>
 
             <!-- Login Link -->
             <div class="signup-link">
